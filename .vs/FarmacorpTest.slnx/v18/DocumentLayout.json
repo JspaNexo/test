@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jspaniagua\\source\\repos\\FarmacorpTest\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BD90667F-F9D8-35CE-415F-229D525563FC}|FarmacorpTest\\FarmacorpTest.csproj|c:\\users\\jspaniagua\\source\\repos\\farmacorptest\\farmacorptest\\farmacorptest.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{BD90667F-F9D8-35CE-415F-229D525563FC}|FarmacorpTest\\FarmacorpTest.csproj|solutionrelative:farmacorptest\\farmacorptest.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FarmacorpTest.csproj",
+              "DocumentMoniker": "C:\\Users\\jspaniagua\\source\\repos\\FarmacorpTest\\FarmacorpTest\\FarmacorpTest.csproj",
+              "RelativeDocumentMoniker": "FarmacorpTest\\FarmacorpTest.csproj",
+              "ToolTip": "C:\\Users\\jspaniagua\\source\\repos\\FarmacorpTest\\FarmacorpTest\\FarmacorpTest.csproj",
+              "RelativeToolTip": "FarmacorpTest\\FarmacorpTest.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-01T13:33:05.203Z",
+              "EditorCaption": "",
+              "OwnerCaption": "FarmacorpTest.csproj"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

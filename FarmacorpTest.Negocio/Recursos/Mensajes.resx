@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CantidadInvalida" xml:space="preserve">
+    <value>La cantidad a vender debe ser mayor a cero.</value>
+  </data>
+  <data name="CategoriaInactiva" xml:space="preserve">
+    <value>La categoría con Id {0} no está activa.</value>
+  </data>
+  <data name="CategoriaNoExiste" xml:space="preserve">
+    <value>No existe la categoría con Id {0}.</value>
+  </data>
+  <data name="CategoriaYaAsignada" xml:space="preserve">
+    <value>El producto '{0}' ya tiene asignada la categoría '{1}'.</value>
+  </data>
+  <data name="ClienteExcedeLongitud" xml:space="preserve">
+    <value>El nombre del cliente no puede superar {0} caracteres.</value>
+  </data>
+  <data name="CostoInvalido" xml:space="preserve">
+    <value>El costo del producto debe ser mayor a cero.</value>
+  </data>
+  <data name="DescripcionReglasBase" xml:space="preserve">
+    <value>precio = costo + {0:P0}; descuento {1:P0} con categoría única; venta solo con stock disponible</value>
+  </data>
+  <data name="DescripcionReglasGanaMax" xml:space="preserve">
+    <value>precio = costo + {0:P0}; descuento {1:P0} con categoría única; venta solo si el stock queda por encima de {2} unidades</value>
+  </data>
+  <data name="FechaVencimientoInvalida" xml:space="preserve">
+    <value>La fecha de vencimiento debe ser posterior a la fecha actual.</value>
+  </data>
+  <data name="NombreExcedeLongitud" xml:space="preserve">
+    <value>El nombre del producto no puede superar {0} caracteres.</value>
+  </data>
+  <data name="NombreObligatorio" xml:space="preserve">
+    <value>El nombre del producto es obligatorio.</value>
+  </data>
+  <data name="ObservacionesExcedeLongitud" xml:space="preserve">
+    <value>Las observaciones no pueden superar {0} caracteres.</value>
+  </data>
+  <data name="ProductoInactivo" xml:space="preserve">
+    <value>El producto con Id {0} no está activo.</value>
+  </data>
+  <data name="ProductoNoExiste" xml:space="preserve">
+    <value>No existe el producto con Id {0}.</value>
+  </data>
+  <data name="ProductoSinDatosErp" xml:space="preserve">
+    <value>El producto con Id {0} no está registrado en el módulo ERP.</value>
+  </data>
+  <data name="StockInicialInvalido" xml:space="preserve">
+    <value>El stock inicial no puede ser negativo.</value>
+  </data>
+  <data name="StockInsuficiente" xml:space="preserve">
+    <value>Stock insuficiente: disponible {0}, solicitado {1}.</value>
+  </data>
+  <data name="StockModificadoConcurrentemente" xml:space="preserve">
+    <value>El stock del producto fue modificado por otra operación. Intente nuevamente la venta.</value>
+  </data>
+  <data name="StockRemanenteInsuficiente" xml:space="preserve">
+    <value>Estrategia GanaMax: la venta dejaría {0} unidades en stock y se exige un stock por encima de {1} unidades.</value>
+  </data>
+  <data name="TipoProductoNoExiste" xml:space="preserve">
+    <value>No existe el tipo de producto con Id {0}.</value>
+  </data>
+</root>

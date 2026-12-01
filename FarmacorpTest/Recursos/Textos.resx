@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CategoriaAsignada" xml:space="preserve">
+    <value>Categoría '{1}' asignada al producto '{0}'. Total de categorías del producto: {2}.</value>
+  </data>
+  <data name="CodigoBarraAsignado" xml:space="preserve">
+    <value>Código de barras asignado al producto '{0}'.</value>
+  </data>
+  <data name="ConDescuentoCategoriaUnica" xml:space="preserve">
+    <value>  El producto tiene una única categoría: sus ventas aplican el descuento de la Regla de Negocio 3.</value>
+  </data>
+  <data name="Despedida" xml:space="preserve">
+    <value>Hasta pronto.</value>
+  </data>
+  <data name="DetalleCodigoBarra" xml:space="preserve">
+    <value>  IdCodigoBarra: {0} | UniqueCodigo: {1} | Códigos del producto: {2}</value>
+  </data>
+  <data name="DetallePrecioCalculado" xml:space="preserve">
+    <value>  Precio: {1:N2} = costo {0:N2} + margen {2:P0} (estrategia {3})</value>
+  </data>
+  <data name="DetalleUniqueCodigo" xml:space="preserve">
+    <value>  UniqueCodigo: {0}</value>
+  </data>
+  <data name="DetalleVentaImportes" xml:space="preserve">
+    <value>  {0} x {1:N2} = {2:N2} | Descuento: {3:N2} | Total: {4:N2}</value>
+  </data>
+  <data name="DetalleVentaProducto" xml:space="preserve">
+    <value>  Producto: {0} | UniqueProducto: {1}</value>
+  </data>
+  <data name="DetalleVentaStock" xml:space="preserve">
+    <value>  Stock restante en ERP: {0}</value>
+  </data>
+  <data name="EncabezadoCantidad" xml:space="preserve">
+    <value>Cant.</value>
+  </data>
+  <data name="EncabezadoCategoriaPadre" xml:space="preserve">
+    <value>Categoría padre</value>
+  </data>
+  <data name="EncabezadoCategorias" xml:space="preserve">
+    <value>Cat.</value>
+  </data>
+  <data name="EncabezadoCliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="EncabezadoCodigosBarras" xml:space="preserve">
+    <value>C.B.</value>
+  </data>
+  <data name="EncabezadoDescripcion" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="EncabezadoDescuento" xml:space="preserve">
+    <value>Descuento</value>
+  </data>
+  <data name="EncabezadoEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="EncabezadoFecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="EncabezadoId" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="EncabezadoNombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="EncabezadoPrecio" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="EncabezadoProducto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="EncabezadoStock" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="EncabezadoTipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="EncabezadoTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="EncabezadoUniqueCodigo" xml:space="preserve">
+    <value>UniqueCodigo</value>
+  </data>
+  <data name="EntradaFinalizada" xml:space="preserve">
+    <value>Se alcanzó el fin de la entrada estándar.</value>
+  </data>
+  <data name="ErrorFatal" xml:space="preserve">
+    <value>Error al ejecutar la aplicación: {0}</value>
+  </data>
+  <data name="ErrorInesperado" xml:space="preserve">
+    <value>Ocurrió un error inesperado: {0}</value>
+  </data>
+  <data name="EstadoActiva" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="EstadoInactiva" xml:space="preserve">
+    <value>Inactiva</value>
+  </data>
+  <data name="EstrategiaActual" xml:space="preserve">
+    <value>Estrategia actual: {0}</value>
+  </data>
+  <data name="EstrategiaCambiada" xml:space="preserve">
+    <value>Estrategia cambiada a {0}. Se aplica desde la siguiente operación.</value>
+  </data>
+  <data name="EstrategiaVigente" xml:space="preserve">
+    <value>Estrategia vigente: {0} ({1})</value>
+  </data>
+  <data name="FechaInvalida" xml:space="preserve">
+    <value>Fecha inválida: use el formato dd/mm/aaaa.</value>
+  </data>
+  <data name="FormatoElementoLista" xml:space="preserve">
+    <value>  {0}. {1}</value>
+  </data>
+  <data name="FormatoFilaCategoria" xml:space="preserve">
+    <value>{0,-4} {1,-22} {2,-22} {3}</value>
+  </data>
+  <data name="FormatoFilaProducto" xml:space="preserve">
+    <value>{0,-4} {1,-24} {2,-16} {3,10:N2} {4,6} {5,5} {6,5}  {7}</value>
+  </data>
+  <data name="FormatoFilaVenta" xml:space="preserve">
+    <value>{0,-4} {1,-16:dd/MM/yyyy HH:mm} {2,-18} {3,-22} {4,5} {5,10:N2} {6,10:N2} {7,10:N2}</value>
+  </data>
+  <data name="FormatoOpcionEstrategia" xml:space="preserve">
+    <value>  {0}. {1}: {2}</value>
+  </data>
+  <data name="OpcionAsignarCategoria" xml:space="preserve">
+    <value>Asignar categoría a producto</value>
+  </data>
+  <data name="OpcionAsignarCodigoBarra" xml:space="preserve">
+    <value>Asignar código de barras</value>
+  </data>
+  <data name="OpcionCambiarEstrategia" xml:space="preserve">
+    <value>Cambiar estrategia de negocio (Base / GanaMax)</value>
+  </data>
+  <data name="OpcionListarProductos" xml:space="preserve">
+    <value>Listar productos</value>
+  </data>
+  <data name="OpcionListarVentas" xml:space="preserve">
+    <value>Listar ventas</value>
+  </data>
+  <data name="OpcionRegistrarProducto" xml:space="preserve">
+    <value>Registrar nuevo producto ERP</value>
+  </data>
+  <data name="OpcionRegistrarVenta" xml:space="preserve">
+    <value>Registrar venta</value>
+  </data>
+  <data name="OpcionSalir" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="ProductoRegistrado" xml:space="preserve">
+    <value>Producto '{1}' registrado con Id {0}.</value>
+  </data>
+  <data name="SeleccioneEstrategia" xml:space="preserve">
+    <value>Seleccione la estrategia: </value>
+  </data>
+  <data name="SeleccioneOpcion" xml:space="preserve">
+    <value>Seleccione una opción: </value>
+  </data>
+  <data name="SinDescuentoCategoriaUnica" xml:space="preserve">
+    <value>  El producto tiene {0} categorías: sus ventas no aplican el descuento de la Regla de Negocio 3.</value>
+  </data>
+  <data name="SinProductos" xml:space="preserve">
+    <value>No hay productos registrados. Registre primero un producto ERP.</value>
+  </data>
+  <data name="SinVentas" xml:space="preserve">
+    <value>No hay ventas registradas.</value>
+  </data>
+  <data name="SolicitarCantidad" xml:space="preserve">
+    <value>Cantidad: </value>
+  </data>
+  <data name="SolicitarCliente" xml:space="preserve">
+    <value>Cliente (opcional): </value>
+  </data>
+  <data name="SolicitarCosto" xml:space="preserve">
+    <value>Costo: </value>
+  </data>
+  <data name="SolicitarFechaVencimiento" xml:space="preserve">
+    <value>Fecha de vencimiento (dd/mm/aaaa): </value>
+  </data>
+  <data name="SolicitarIdCategoria" xml:space="preserve">
+    <value>Id de la categoría: </value>
+  </data>
+  <data name="SolicitarIdProducto" xml:space="preserve">
+    <value>Id del producto: </value>
+  </data>
+  <data name="SolicitarIdTipoProducto" xml:space="preserve">
+    <value>Id del tipo de producto: </value>
+  </data>
+  <data name="SolicitarNombre" xml:space="preserve">
+    <value>Nombre del producto: </value>
+  </data>
+  <data name="SolicitarObservaciones" xml:space="preserve">
+    <value>Observaciones (opcional): </value>
+  </data>
+  <data name="SolicitarStockInicial" xml:space="preserve">
+    <value>Stock inicial: </value>
+  </data>
+  <data name="TiposProductoDisponibles" xml:space="preserve">
+    <value>Tipos de producto disponibles:</value>
+  </data>
+  <data name="TituloSistema" xml:space="preserve">
+    <value>SISTEMA FARMACORP POS EXPRESS</value>
+  </data>
+  <data name="ValorDecimalInvalido" xml:space="preserve">
+    <value>Valor inválido: ingrese un número decimal (ejemplo: 12.50).</value>
+  </data>
+  <data name="ValorEnteroInvalido" xml:space="preserve">
+    <value>Valor inválido: ingrese un número entero dentro del rango permitido.</value>
+  </data>
+  <data name="ValorNoDisponible" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="VentaRegistrada" xml:space="preserve">
+    <value>Venta registrada con Id {0} (estrategia {1}).</value>
+  </data>
+</root>

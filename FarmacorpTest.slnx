@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FarmacorpTest.Datos/FarmacorpTest.Datos.csproj" />
+  <Project Path="FarmacorpTest.Entidades/FarmacorpTest.Entidades.csproj" />
+  <Project Path="FarmacorpTest.Negocio/FarmacorpTest.Negocio.csproj" />
+  <Project Path="FarmacorpTest.Pruebas/FarmacorpTest.Pruebas.csproj" />
+  <Project Path="FarmacorpTest/FarmacorpTest.csproj" />
+</Solution>
