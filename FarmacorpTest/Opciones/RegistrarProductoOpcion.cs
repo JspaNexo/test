@@ -39,7 +39,7 @@ public class RegistrarProductoOpcion : IOpcionMenu
         int idTipoProducto = _lector.LeerEntero(Textos.SolicitarIdTipoProducto);
         decimal costo = _lector.LeerDecimal(Textos.SolicitarCosto);
         int stock = _lector.LeerEntero(Textos.SolicitarStockInicial);
-        DateOnly fechaVencimiento = _lector.LeerFecha(Textos.SolicitarFechaVencimiento);
+        DateTime fechaVencimiento = _lector.LeerFecha(Textos.SolicitarFechaVencimiento);
         string? observaciones = _lector.LeerTextoOpcional(Textos.SolicitarObservaciones);
 
         var registro = new RegistroProductoErp

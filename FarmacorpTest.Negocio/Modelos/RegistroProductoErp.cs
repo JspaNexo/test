@@ -11,7 +11,7 @@ public sealed class RegistroProductoErp
 
     public int Stock { get; init; }
 
-    public DateOnly FechaVencimiento { get; init; }
+    public DateTime FechaVencimiento { get; init; }
 
     public int IdTipoProducto { get; init; }
 

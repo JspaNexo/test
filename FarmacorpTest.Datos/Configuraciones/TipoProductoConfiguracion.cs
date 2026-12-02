@@ -1,29 +1,23 @@
+using System.Data.Entity.ModelConfiguration;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FarmacorpTest.Datos.Configuraciones;
 
 /// <summary>
-/// Configuración Fluent API de la tabla TiposProducto (módulo Express).
+/// Configuración Fluent API de la tabla TiposProducto (módulo Express). Los datos iniciales están en <see cref="DatosIniciales"/>.
 /// </summary>
-public class TipoProductoConfiguracion : IEntityTypeConfiguration<TipoProducto>
+public class TipoProductoConfiguracion : EntityTypeConfiguration<TipoProducto>
 {
-    public void Configure(EntityTypeBuilder<TipoProducto> builder)
+    public TipoProductoConfiguracion()
     {
-        builder.ToTable("TiposProducto");
+        ToTable("TiposProducto");
 
-        builder.HasKey(tipo => tipo.Id);
-        builder.Property(tipo => tipo.Id)
+        HasKey(tipo => tipo.Id);
+        Property(tipo => tipo.Id)
             .HasColumnName("IdTipoProducto");
 
-        builder.Property(tipo => tipo.Descripcion)
+        Property(tipo => tipo.Descripcion)
             .IsRequired()
             .HasMaxLength(LongitudesMaximas.DESCRIPCION);
-
-        builder.HasData(
-            new TipoProducto { Id = 1, Descripcion = "Medicamento" },
-            new TipoProducto { Id = 2, Descripcion = "Suplemento" },
-            new TipoProducto { Id = 3, Descripcion = "Cuidado personal" });
     }
 }

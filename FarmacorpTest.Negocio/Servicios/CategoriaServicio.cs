@@ -78,9 +78,16 @@ public class CategoriaServicio : ICategoriaServicio
             {
                 Id = categoria.Id,
                 Descripcion = categoria.Descripcion,
-                CategoriaPadre = categoria.IdPadre.HasValue ? descripciones.GetValueOrDefault(categoria.IdPadre.Value) : null,
+                CategoriaPadre = ObtenerDescripcionPadre(categoria, descripciones),
                 EsActiva = categoria.EsActiva
             })
             .ToList();
+    }
+
+    private static string? ObtenerDescripcionPadre(Categoria categoria, Dictionary<int, string> descripciones)
+    {
+        return categoria.IdPadre.HasValue && descripciones.TryGetValue(categoria.IdPadre.Value, out string? descripcionPadre)
+            ? descripcionPadre
+            : null;
     }
 }

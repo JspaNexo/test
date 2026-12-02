@@ -2,7 +2,7 @@ using FarmacorpTest.Datos.Excepciones;
 using FarmacorpTest.Datos.Interfaces;
 using FarmacorpTest.Datos.Repositorios;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
+using System.Data.Entity.Infrastructure;
 
 namespace FarmacorpTest.Datos;
 

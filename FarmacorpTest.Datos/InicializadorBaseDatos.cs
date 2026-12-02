@@ -1,10 +1,12 @@
+using System.Data.Entity;
 using FarmacorpTest.Datos.Interfaces;
-using Microsoft.EntityFrameworkCore;
+using FarmacorpTest.Datos.Migraciones;
 
 namespace FarmacorpTest.Datos;
 
 /// <summary>
-/// Aplica las migraciones Code First pendientes sobre SQL Server Express LocalDB.
+/// Aplica las migraciones Code First pendientes sobre SQL Server Express LocalDB
+/// y carga los datos iniciales (ver <see cref="ConfiguracionMigraciones"/>).
 /// </summary>
 public class InicializadorBaseDatos : IInicializadorBaseDatos
 {
@@ -17,6 +19,12 @@ public class InicializadorBaseDatos : IInicializadorBaseDatos
 
     public Task InicializarAsync(CancellationToken cancelacion = default)
     {
-        return _contexto.Database.MigrateAsync(cancelacion);
+        // Entity Framework 6 no ofrece una versión asíncrona de las migraciones.
+        cancelacion.ThrowIfCancellationRequested();
+
+        var migrador = new MigrateDatabaseToLatestVersion<FarmacorpContexto, ConfiguracionMigraciones>(useSuppliedContext: true);
+        migrador.InitializeDatabase(_contexto);
+
+        return Task.CompletedTask;
     }
 }

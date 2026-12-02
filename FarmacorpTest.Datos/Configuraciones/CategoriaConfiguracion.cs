@@ -1,44 +1,35 @@
+using System.Data.Entity.ModelConfiguration;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FarmacorpTest.Datos.Configuraciones;
 
 /// <summary>
-/// Configuración Fluent API de la tabla Categorias (módulo Express).
+/// Configuración Fluent API de la tabla Categorias (módulo Express). Los datos iniciales están en <see cref="DatosIniciales"/>.
 /// </summary>
-public class CategoriaConfiguracion : IEntityTypeConfiguration<Categoria>
+public class CategoriaConfiguracion : EntityTypeConfiguration<Categoria>
 {
-    public void Configure(EntityTypeBuilder<Categoria> builder)
+    public CategoriaConfiguracion()
     {
-        builder.ToTable("Categorias");
+        ToTable("Categorias");
 
-        builder.HasKey(categoria => categoria.Id);
-        builder.Property(categoria => categoria.Id)
+        HasKey(categoria => categoria.Id);
+        Property(categoria => categoria.Id)
             .HasColumnName("IdCategoria");
 
-        builder.Property(categoria => categoria.Descripcion)
+        Property(categoria => categoria.Descripcion)
             .IsRequired()
             .HasMaxLength(LongitudesMaximas.DESCRIPCION);
 
-        builder.Property(categoria => categoria.EsActiva)
+        Property(categoria => categoria.EsActiva)
             .HasColumnName("Activo")
             .IsRequired();
 
-        builder.Property(categoria => categoria.IdPadre)
+        Property(categoria => categoria.IdPadre)
             .HasColumnName("IdCategoriaPadre");
 
-        builder.HasOne(categoria => categoria.Padre)
+        HasOptional(categoria => categoria.Padre!)
             .WithMany(padre => padre.Subcategorias)
             .HasForeignKey(categoria => categoria.IdPadre)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasData(
-            new Categoria { Id = 1, Descripcion = "Medicamentos", EsActiva = true },
-            new Categoria { Id = 2, Descripcion = "Analgésicos", EsActiva = true, IdPadre = 1 },
-            new Categoria { Id = 3, Descripcion = "Antibióticos", EsActiva = true, IdPadre = 1 },
-            new Categoria { Id = 4, Descripcion = "Vitaminas", EsActiva = true },
-            new Categoria { Id = 5, Descripcion = "Higiene personal", EsActiva = true },
-            new Categoria { Id = 6, Descripcion = "Dermocosmética", EsActiva = true, IdPadre = 5 });
+            .WillCascadeOnDelete(false);
     }
 }

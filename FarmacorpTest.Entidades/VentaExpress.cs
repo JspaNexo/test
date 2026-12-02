@@ -24,4 +24,6 @@ public class VentaExpress
     public decimal Total { get; set; }
 
     public int IdProducto { get; set; }
+
+    public ExpProducto? ExpProducto { get; set; }
 }

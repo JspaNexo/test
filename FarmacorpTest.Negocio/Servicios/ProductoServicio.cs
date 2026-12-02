@@ -32,10 +32,13 @@ public class ProductoServicio : IProductoServicio
 
     public async Task<ProductoRegistrado> RegistrarProductoErpAsync(RegistroProductoErp registro, CancellationToken cancelacion = default)
     {
-        ArgumentNullException.ThrowIfNull(registro);
+        if (registro is null)
+        {
+            throw new ArgumentNullException(nameof(registro));
+        }
 
         DateTime fechaActual = _proveedorTiempo.GetLocalNow().DateTime;
-        ValidarRegistro(registro, DateOnly.FromDateTime(fechaActual));
+        ValidarRegistro(registro, fechaActual.Date);
 
         bool existeTipoProducto = await _unidadDeTrabajo.TiposProducto.ExisteAsync(tipo => tipo.Id == registro.IdTipoProducto, cancelacion);
         if (!existeTipoProducto)
@@ -49,8 +52,8 @@ public class ProductoServicio : IProductoServicio
             // Regla de Negocio 1: el precio se calcula como un margen sobre el costo.
             Precio = _reglasNegocio.CalcularPrecio(registro.Costo),
             EsActivo = true,
-            FechaVencimiento = registro.FechaVencimiento,
-            Observaciones = string.IsNullOrWhiteSpace(registro.Observaciones) ? null : registro.Observaciones.Trim(),
+            FechaVencimiento = registro.FechaVencimiento.Date,
+            Observaciones = string.IsNullOrWhiteSpace(registro.Observaciones) ? null : registro.Observaciones?.Trim(),
             IdTipoProducto = registro.IdTipoProducto,
             ErpProducto = new ErpProducto
             {
@@ -112,7 +115,7 @@ public class ProductoServicio : IProductoServicio
             .ToList();
     }
 
-    private static void ValidarRegistro(RegistroProductoErp registro, DateOnly fechaActual)
+    private static void ValidarRegistro(RegistroProductoErp registro, DateTime fechaActual)
     {
         if (string.IsNullOrWhiteSpace(registro.Nombre))
         {
@@ -139,7 +142,7 @@ public class ProductoServicio : IProductoServicio
             throw new NegocioException(Mensajes.StockInicialInvalido);
         }
 
-        if (registro.FechaVencimiento <= fechaActual)
+        if (registro.FechaVencimiento.Date <= fechaActual)
         {
             throw new NegocioException(Mensajes.FechaVencimientoInvalida);
         }

@@ -2,13 +2,12 @@ using FarmacorpTest.Datos;
 using FarmacorpTest.Negocio.Estrategias;
 using FarmacorpTest.Negocio.Modelos;
 using FarmacorpTest.Negocio.Servicios;
-using Microsoft.EntityFrameworkCore;
 
 namespace FarmacorpTest.Pruebas.Utilidades;
 
 /// <summary>
-/// Arma los servicios de negocio sobre una base en memoria aislada por prueba,
-/// con los tipos de producto y categorías iniciales (HasData).
+/// Arma los servicios de negocio sobre una base en memoria (Effort) aislada por prueba,
+/// con los tipos de producto y categorías iniciales (<see cref="DatosIniciales"/>).
 /// </summary>
 public sealed class EscenarioPruebas : IDisposable
 {
@@ -19,12 +18,9 @@ public sealed class EscenarioPruebas : IDisposable
 
     public EscenarioPruebas(IReglasNegocio reglasNegocio)
     {
-        DbContextOptions<FarmacorpContexto> opciones = new DbContextOptionsBuilder<FarmacorpContexto>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        Contexto = new FarmacorpContexto(opciones);
-        Contexto.Database.EnsureCreated();
+        Contexto = new FarmacorpContexto(Effort.DbConnectionFactory.CreateTransient(), contextoEsDuenoConexion: true);
+        Contexto.Database.CreateIfNotExists();
+        DatosIniciales.Cargar(Contexto);
 
         var unidadDeTrabajo = new UnidadDeTrabajo(Contexto);
         var generadorCodigo = new GeneradorCodigoUnico();
@@ -52,7 +48,7 @@ public sealed class EscenarioPruebas : IDisposable
             Nombre = "Producto de prueba",
             Costo = costo,
             Stock = stock,
-            FechaVencimiento = DateOnly.FromDateTime(DateTime.Today.AddDays(DIAS_HASTA_VENCIMIENTO)),
+            FechaVencimiento = DateTime.Today.AddDays(DIAS_HASTA_VENCIMIENTO),
             IdTipoProducto = ID_TIPO_MEDICAMENTO
         };
     }

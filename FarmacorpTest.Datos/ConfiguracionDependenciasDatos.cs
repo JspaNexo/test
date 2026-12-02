@@ -1,5 +1,4 @@
 using FarmacorpTest.Datos.Interfaces;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FarmacorpTest.Datos;
@@ -11,12 +10,12 @@ public static class ConfiguracionDependenciasDatos
 {
     public static IServiceCollection AgregarCapaDatos(this IServiceCollection servicios, string cadenaConexion)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(cadenaConexion);
+        if (string.IsNullOrWhiteSpace(cadenaConexion))
+        {
+            throw new ArgumentNullException(nameof(cadenaConexion));
+        }
 
-        servicios.AddDbContext<FarmacorpContexto>(opciones =>
-            opciones.UseSqlServer(cadenaConexion, sqlServer =>
-                sqlServer.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
-
+        servicios.AddScoped(_ => new FarmacorpContexto(cadenaConexion));
         servicios.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
         servicios.AddScoped<IInicializadorBaseDatos, InicializadorBaseDatos>();
 

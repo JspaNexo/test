@@ -13,7 +13,7 @@ public class ExpProducto
 
     public bool EsActivo { get; set; }
 
-    public DateOnly FechaVencimiento { get; set; }
+    public DateTime FechaVencimiento { get; set; }
 
     public string? Observaciones { get; set; }
 

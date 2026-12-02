@@ -1,11 +1,11 @@
+using System.Data.Entity;
 using System.Linq.Expressions;
 using FarmacorpTest.Datos.Interfaces;
-using Microsoft.EntityFrameworkCore;
 
 namespace FarmacorpTest.Datos.Repositorios;
 
 /// <summary>
-/// Implementación genérica del repositorio sobre Entity Framework Core.
+/// Implementación genérica del repositorio sobre Entity Framework 6.
 /// </summary>
 /// <typeparam name="TEntidad">Entidad administrada por el repositorio.</typeparam>
 public class Repositorio<TEntidad> : IRepositorio<TEntidad>
@@ -22,7 +22,7 @@ public class Repositorio<TEntidad> : IRepositorio<TEntidad>
 
     public virtual async Task<TEntidad?> ObtenerPorIdAsync(int id, CancellationToken cancelacion = default)
     {
-        return await Entidades.FindAsync([id], cancelacion);
+        return await Entidades.FindAsync(cancelacion, id);
     }
 
     public virtual async Task<IReadOnlyList<TEntidad>> ListarAsync(CancellationToken cancelacion = default)
@@ -40,14 +40,23 @@ public class Repositorio<TEntidad> : IRepositorio<TEntidad>
         return Entidades.CountAsync(condicion, cancelacion);
     }
 
-    public virtual async Task AgregarAsync(TEntidad entidad, CancellationToken cancelacion = default)
+    public virtual Task AgregarAsync(TEntidad entidad, CancellationToken cancelacion = default)
     {
-        await Entidades.AddAsync(entidad, cancelacion);
+        // Entity Framework 6 no tiene Add asíncrono: agregar solo marca la entidad en memoria.
+        cancelacion.ThrowIfCancellationRequested();
+        Entidades.Add(entidad);
+
+        return Task.CompletedTask;
     }
 
     public virtual void Actualizar(TEntidad entidad)
     {
-        Entidades.Update(entidad);
+        if (Contexto.Entry(entidad).State == EntityState.Detached)
+        {
+            Entidades.Attach(entidad);
+        }
+
+        Contexto.Entry(entidad).State = EntityState.Modified;
     }
 
     public virtual void Eliminar(TEntidad entidad)

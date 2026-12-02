@@ -21,7 +21,7 @@ public sealed class ProductoDetalle
 
     public bool EsActivo { get; init; }
 
-    public DateOnly FechaVencimiento { get; init; }
+    public DateTime FechaVencimiento { get; init; }
 
     public IReadOnlyList<string> Categorias { get; init; } = [];
 
