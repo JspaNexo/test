@@ -2,10 +2,20 @@
 
   <!-- Propiedades comunes a todos los proyectos de la solución -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- .NET Framework 4.8 con proyectos estilo SDK: se compila con MSBuild de Visual Studio o con dotnet msbuild en Windows -->
+    <TargetFramework>net48</TargetFramework>
+    <!-- C# moderno sobre .NET Framework; PolySharp aporta los tipos que el compilador necesita (init, required, nullable...) -->
+    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <NeutralLanguage>es</NeutralLanguage>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PolySharp" Version="1.17.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
 
 </Project>

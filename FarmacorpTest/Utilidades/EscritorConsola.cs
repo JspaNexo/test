@@ -132,12 +132,12 @@ public class EscritorConsola
 
     private static string Recortar(string? texto, int longitud)
     {
-        if (string.IsNullOrEmpty(texto))
+        if (texto is null || texto.Length == 0)
         {
             return Textos.ValorNoDisponible;
         }
 
-        return texto.Length <= longitud ? texto : texto[..longitud];
+        return texto.Length <= longitud ? texto : texto.Substring(0, longitud);
     }
 
     private static object ValorOGuion<TValor>(TValor? valor)

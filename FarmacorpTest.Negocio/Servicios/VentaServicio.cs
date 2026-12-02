@@ -27,7 +27,10 @@ public class VentaServicio : IVentaServicio
 
     public async Task<VentaRegistrada> RegistrarVentaAsync(RegistroVenta registro, CancellationToken cancelacion = default)
     {
-        ArgumentNullException.ThrowIfNull(registro);
+        if (registro is null)
+        {
+            throw new ArgumentNullException(nameof(registro));
+        }
         ValidarRegistro(registro);
 
         // 4.a: la venta se realiza para un único producto.
@@ -53,7 +56,7 @@ public class VentaServicio : IVentaServicio
         var venta = new VentaExpress
         {
             Fecha = _proveedorTiempo.GetLocalNow().DateTime,
-            Cliente = string.IsNullOrWhiteSpace(registro.Cliente) ? null : registro.Cliente.Trim(),
+            Cliente = string.IsNullOrWhiteSpace(registro.Cliente) ? null : registro.Cliente?.Trim(),
             Producto = producto.Nombre,
             // Regla de Negocio 2: se registra el UniqueCodigo del producto como parte de la venta.
             UniqueProducto = datosErp.UniqueCodigo,

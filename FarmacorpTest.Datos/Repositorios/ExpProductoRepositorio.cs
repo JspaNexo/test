@@ -1,6 +1,6 @@
+using System.Data.Entity;
 using FarmacorpTest.Datos.Interfaces;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
 
 namespace FarmacorpTest.Datos.Repositorios;
 
@@ -14,9 +14,9 @@ public class ExpProductoRepositorio : Repositorio<ExpProducto>, IExpProductoRepo
     {
     }
 
-    public Task<ExpProducto?> ObtenerConDatosErpAsync(int idProducto, CancellationToken cancelacion = default)
+    public async Task<ExpProducto?> ObtenerConDatosErpAsync(int idProducto, CancellationToken cancelacion = default)
     {
-        return Entidades
+        return await Entidades
             .Include(producto => producto.ErpProducto)
             .FirstOrDefaultAsync(producto => producto.Id == idProducto, cancelacion);
     }
@@ -27,8 +27,7 @@ public class ExpProductoRepositorio : Repositorio<ExpProducto>, IExpProductoRepo
             .AsNoTracking()
             .Include(producto => producto.TipoProducto)
             .Include(producto => producto.ErpProducto)
-            .Include(producto => producto.ProductosCategorias)
-                .ThenInclude(detalle => detalle.Categoria)
+            .Include(producto => producto.ProductosCategorias.Select(detalle => detalle.Categoria))
             .Include(producto => producto.CodigosBarras)
             .OrderBy(producto => producto.Id)
             .ToListAsync(cancelacion);

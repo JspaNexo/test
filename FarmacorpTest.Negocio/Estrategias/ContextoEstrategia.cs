@@ -10,7 +10,10 @@ public class ContextoEstrategia : IContextoEstrategia
 
     public ContextoEstrategia(TiposEstrategia estrategiaInicial, IEnumerable<IReglasNegocio> reglasDisponibles)
     {
-        ArgumentNullException.ThrowIfNull(reglasDisponibles);
+        if (reglasDisponibles is null)
+        {
+            throw new ArgumentNullException(nameof(reglasDisponibles));
+        }
 
         _reglasPorEstrategia = reglasDisponibles.ToDictionary(reglas => reglas.Estrategia);
         _reglasVigentes = ObtenerReglas(estrategiaInicial);

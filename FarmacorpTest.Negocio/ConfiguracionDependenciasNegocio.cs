@@ -32,7 +32,7 @@ public static class ConfiguracionDependenciasNegocio
 
     private static ContextoEstrategia CrearContextoEstrategia(IServiceProvider proveedor, TiposEstrategia estrategiaInicial)
     {
-        IEnumerable<IReglasNegocio> reglasDisponibles = Enum.GetValues<TiposEstrategia>()
+        IEnumerable<IReglasNegocio> reglasDisponibles = Enum.GetValues(typeof(TiposEstrategia)).Cast<TiposEstrategia>()
             .Select(estrategia => proveedor.GetRequiredKeyedService<IReglasNegocio>(estrategia));
 
         return new ContextoEstrategia(estrategiaInicial, reglasDisponibles);

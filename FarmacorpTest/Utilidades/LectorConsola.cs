@@ -72,13 +72,13 @@ public class LectorConsola
         }
     }
 
-    public DateOnly LeerFecha(string etiqueta)
+    public DateTime LeerFecha(string etiqueta)
     {
         while (true)
         {
             string texto = LeerTexto(etiqueta);
 
-            if (DateOnly.TryParseExact(texto, _formatosFecha, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly fecha))
+            if (DateTime.TryParseExact(texto, _formatosFecha, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fecha))
             {
                 return fecha;
             }

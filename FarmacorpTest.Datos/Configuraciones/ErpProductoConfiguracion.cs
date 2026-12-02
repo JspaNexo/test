@@ -1,42 +1,42 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity.ModelConfiguration;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FarmacorpTest.Datos.Configuraciones;
 
 /// <summary>
 /// Configuración Fluent API de la tabla ErpProductos (módulo ERP).
 /// </summary>
-public class ErpProductoConfiguracion : IEntityTypeConfiguration<ErpProducto>
+public class ErpProductoConfiguracion : EntityTypeConfiguration<ErpProducto>
 {
-    public void Configure(EntityTypeBuilder<ErpProducto> builder)
+    public ErpProductoConfiguracion()
     {
-        builder.ToTable("ErpProductos");
+        ToTable("ErpProductos");
 
-        builder.HasKey(erp => erp.IdProducto);
-        builder.Property(erp => erp.IdProducto)
-            .ValueGeneratedNever();
+        HasKey(erp => erp.IdProducto);
+        Property(erp => erp.IdProducto)
+            .HasDatabaseGeneratedOption(DatabaseGeneratedOption.None);
 
-        builder.Property(erp => erp.Costo)
+        Property(erp => erp.Costo)
             .IsRequired();
 
-        builder.Property(erp => erp.UniqueCodigo)
+        Property(erp => erp.UniqueCodigo)
             .IsRequired();
-        builder.HasIndex(erp => erp.UniqueCodigo)
+        HasIndex(erp => erp.UniqueCodigo)
             .IsUnique();
 
-        builder.Property(erp => erp.FechaRegistro)
+        Property(erp => erp.FechaRegistro)
             .IsRequired();
 
         // El stock actúa como token de concurrencia para que dos ventas simultáneas
         // no descuenten el mismo inventario (Regla de Negocio 5).
-        builder.Property(erp => erp.Stock)
+        Property(erp => erp.Stock)
             .IsRequired()
             .IsConcurrencyToken();
 
-        builder.HasOne(erp => erp.Producto)
-            .WithOne(producto => producto.ErpProducto)
-            .HasForeignKey<ErpProducto>(erp => erp.IdProducto)
-            .OnDelete(DeleteBehavior.Restrict);
+        // Relación uno a uno: ErpProductos comparte la llave primaria con ExpProductos.
+        HasRequired(erp => erp.Producto!)
+            .WithOptional(producto => producto.ErpProducto!)
+            .WillCascadeOnDelete(false);
     }
 }

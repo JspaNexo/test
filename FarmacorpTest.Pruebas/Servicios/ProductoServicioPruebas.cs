@@ -64,7 +64,7 @@ public class ProductoServicioPruebas
             Nombre = "Producto de prueba",
             Costo = 10m,
             Stock = 5,
-            FechaVencimiento = DateOnly.FromDateTime(DateTime.Today.AddYears(1)),
+            FechaVencimiento = DateTime.Today.AddYears(1),
             IdTipoProducto = 999
         };
 

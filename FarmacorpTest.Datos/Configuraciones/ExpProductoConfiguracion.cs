@@ -1,42 +1,43 @@
+using System.Data.Entity.ModelConfiguration;
 using FarmacorpTest.Entidades;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FarmacorpTest.Datos.Configuraciones;
 
 /// <summary>
 /// Configuración Fluent API de la tabla ExpProductos (módulo Express).
 /// </summary>
-public class ExpProductoConfiguracion : IEntityTypeConfiguration<ExpProducto>
+public class ExpProductoConfiguracion : EntityTypeConfiguration<ExpProducto>
 {
-    public void Configure(EntityTypeBuilder<ExpProducto> builder)
+    public ExpProductoConfiguracion()
     {
-        builder.ToTable("ExpProductos");
+        ToTable("ExpProductos");
 
-        builder.HasKey(producto => producto.Id);
-        builder.Property(producto => producto.Id)
+        HasKey(producto => producto.Id);
+        Property(producto => producto.Id)
             .HasColumnName("IdProducto");
 
-        builder.Property(producto => producto.Nombre)
+        Property(producto => producto.Nombre)
             .IsRequired()
             .HasMaxLength(LongitudesMaximas.NOMBRE_PRODUCTO);
 
-        builder.Property(producto => producto.Precio)
+        Property(producto => producto.Precio)
             .IsRequired();
 
-        builder.Property(producto => producto.EsActivo)
+        Property(producto => producto.EsActivo)
             .HasColumnName("Activo")
             .IsRequired();
 
-        builder.Property(producto => producto.FechaVencimiento)
+        // Solo fecha, sin hora (equivale al DateOnly de la versión .NET 10).
+        Property(producto => producto.FechaVencimiento)
+            .HasColumnType("date")
             .IsRequired();
 
-        builder.Property(producto => producto.Observaciones)
+        Property(producto => producto.Observaciones)
             .HasMaxLength(LongitudesMaximas.OBSERVACIONES);
 
-        builder.HasOne(producto => producto.TipoProducto)
+        HasRequired(producto => producto.TipoProducto!)
             .WithMany(tipo => tipo.Productos)
             .HasForeignKey(producto => producto.IdTipoProducto)
-            .OnDelete(DeleteBehavior.Restrict);
+            .WillCascadeOnDelete(false);
     }
 }
